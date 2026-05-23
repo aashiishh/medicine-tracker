@@ -1,0 +1,23 @@
+.today-card {
+  border: 1px solid #d3e2dd;
+  border-radius: 22px;
+  box-shadow: 0 12px 28px rgba(37, 74, 65, 0.08);
+  margin: 16px;
+}
+
+ion-card-title {
+  align-items: center;
+  color: #102f29;
+  display: flex;
+  gap: 8px;
+}
+
+ion-item {
+  --background: transparent;
+}
+
+.status-badge {
+  border-radius: 999px;
+  padding: 7px 10px;
+  text-transform: capitalize;
+}

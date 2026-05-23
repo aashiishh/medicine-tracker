@@ -1,0 +1,45 @@
+:host {
+  align-items: center;
+  display: inline-flex;
+  gap: 10px;
+}
+
+.logo-mark {
+  background: linear-gradient(135deg, #a7f3d0, #dbeafe);
+  border-radius: 14px;
+  display: inline-grid;
+  height: 38px;
+  place-items: center;
+  position: relative;
+  width: 38px;
+}
+
+.logo-pill {
+  background: #047857;
+  border-radius: 999px;
+  position: absolute;
+}
+
+.vertical {
+  height: 23px;
+  width: 8px;
+}
+
+.horizontal {
+  height: 8px;
+  width: 23px;
+}
+
+.logo-dot {
+  background: #ffffff;
+  border-radius: 999px;
+  height: 8px;
+  position: absolute;
+  width: 8px;
+}
+
+.logo-text {
+  color: #102f29;
+  font-size: 22px;
+  font-weight: 850;
+}

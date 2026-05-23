@@ -1,0 +1,48 @@
+<section class="hero-card">
+  <div>
+    <ion-chip color="success">
+      <ion-icon name="calendar-clear-outline"></ion-icon>
+      <ion-label>Today</ion-label>
+    </ion-chip>
+    <h1>Medicine tracker</h1>
+    <p>Plan daily doses, track missed intakes, and keep reminders ready for every active schedule.</p>
+  </div>
+
+  <div class="hero-stats">
+    <ion-card>
+      <ion-card-content>
+        <ion-icon name="medkit-outline"></ion-icon>
+        <strong>{{ activeCount }}</strong>
+        <span>Active</span>
+      </ion-card-content>
+    </ion-card>
+    <ion-card>
+      <ion-card-content>
+        <ion-icon name="alarm-outline"></ion-icon>
+        <strong>{{ todayCount }}</strong>
+        <span>Today</span>
+      </ion-card-content>
+    </ion-card>
+    <ion-card>
+      <ion-card-content>
+        <ion-icon name="alert-circle-outline"></ion-icon>
+        <strong>{{ expiredCount }}</strong>
+        <span>Expired</span>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <div class="dashboard-chart" aria-label="Dose status summary">
+    <div class="pie-chart" [style.background]="getChartBackground()">
+      <span>{{ totalDoses }}</span>
+    </div>
+    <div class="chart-copy">
+      <strong>Active dose summary</strong>
+      <div class="chart-legend">
+        <span><i class="taken"></i>{{ doseSummary.taken }} taken</span>
+        <span><i class="missed"></i>{{ doseSummary.missed }} missed</span>
+        <span><i class="pending"></i>{{ doseSummary.pending }} pending</span>
+      </div>
+    </div>
+  </div>
+</section>

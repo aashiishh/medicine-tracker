@@ -1,0 +1,20 @@
+<ion-card class="today-card" *ngIf="intakes.length">
+  <ion-card-header>
+    <ion-card-title>
+      <ion-icon name="sunny-outline"></ion-icon>
+      Today&apos;s intakes
+    </ion-card-title>
+  </ion-card-header>
+  <ion-card-content>
+    <ion-list lines="none">
+      <ion-item *ngFor="let intake of intakes">
+        <ion-icon slot="start" [name]="statusIcon(intake.status)" [color]="statusColor(intake.status)"></ion-icon>
+        <ion-label>
+          <h3>{{ intake.medicineId }}</h3>
+          <p>{{ formatTime(intake.scheduledDateTime) }} · {{ intake.quantity }} {{ intake.unit }} · {{ mealLabel(intake.mealRelation) }}</p>
+        </ion-label>
+        <ion-badge class="status-badge" [color]="statusColor(intake.status)">{{ intake.status }}</ion-badge>
+      </ion-item>
+    </ion-list>
+  </ion-card-content>
+</ion-card>

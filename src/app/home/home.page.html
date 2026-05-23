@@ -1,0 +1,77 @@
+<ion-header class="app-header">
+  <ion-toolbar>
+    <ion-title>
+      <app-logo></app-logo>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button class="privacy-button" fill="clear" aria-label="Open privacy policy" (click)="openPrivacyPolicy()">
+        <ion-icon name="shield-checkmark-outline"></ion-icon>
+      </ion-button>
+      <ion-button class="add-medicine-button" fill="outline" (click)="openMedicineForm()">
+        <ion-icon name="add"></ion-icon>
+        <span>Medicine</span>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <app-medicine-dashboard
+    [activeCount]="getActiveScheduleCount()"
+    [todayCount]="getTodaysIntakes().length"
+    [expiredCount]="getExpiredScheduleCount()"
+    [doseSummary]="getDashboardDoseSummary()"
+  ></app-medicine-dashboard>
+
+  <app-today-intakes [intakes]="getTodaysIntakes()"></app-today-intakes>
+
+  <ion-card class="empty-state" *ngIf="!medicines().length">
+    <ion-card-content>
+      <div class="empty-icon">
+        <ion-icon name="medkit-outline"></ion-icon>
+      </div>
+      <h2>No medicine schedules yet</h2>
+      <p>Add your first medicine to generate reminders and a daily tracker.</p>
+      <ion-button class="empty-add-button" (click)="openMedicineForm()">
+        <ion-icon slot="start" name="add-circle-outline"></ion-icon>
+        Add medicine
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <app-medicine-accordion-list
+    [medicines]="medicines()"
+    [selectedMedicine]="selectedMedicine()"
+    [calendarDays]="calendarDays()"
+    [selectedDate]="selectedDate()"
+    (medicineSelected)="selectMedicine($event)"
+    (dateSelected)="selectDate($event)"
+    (intakeStatusChanged)="setIntakeStatus($event)"
+    (deleteRequested)="deleteMedicine($event)"
+    (closeRequested)="closeMedicine($event)"
+    (restartRequested)="restartMedicine($event)"
+    (editRequested)="openEditForm($event)"
+  ></app-medicine-accordion-list>
+
+  <app-medicine-form-modal
+    [isOpen]="isFormOpen"
+    [medicine]="editingMedicine"
+    (saveMedicine)="saveMedicine($event)"
+    (dismissModal)="closeMedicineForm()"
+    (formError)="showToast($event, 'warning')"
+  ></app-medicine-form-modal>
+
+  <app-privacy-policy-modal
+    [isOpen]="isPrivacyPolicyOpen"
+    (dismissModal)="closePrivacyPolicy()"
+  ></app-privacy-policy-modal>
+
+  <ion-toast
+    [isOpen]="isToastOpen"
+    [message]="toastMessage"
+    [color]="toastColor"
+    duration="2200"
+    position="bottom"
+    (didDismiss)="onToastDismiss()"
+  ></ion-toast>
+</ion-content>

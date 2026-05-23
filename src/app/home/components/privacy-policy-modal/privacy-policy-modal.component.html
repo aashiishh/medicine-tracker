@@ -1,0 +1,71 @@
+<ion-modal [isOpen]="isOpen" (didDismiss)="close()">
+  <ng-template>
+    <ion-header class="privacy-header">
+      <ion-toolbar>
+        <ion-title>Privacy Policy</ion-title>
+        <ion-buttons slot="end">
+          <ion-button class="close-button" fill="clear" aria-label="Close privacy policy" (click)="close()">
+            <ion-icon name="close"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="privacy-content">
+      <section class="policy-hero">
+        <div class="policy-icon">
+          <ion-icon name="shield-checkmark-outline"></ion-icon>
+        </div>
+        <div>
+          <p class="eyebrow">MediTrack</p>
+          <h1>Privacy Policy</h1>
+          <p>Last updated: May 20, 2026</p>
+        </div>
+      </section>
+
+      <ion-card>
+        <ion-card-content>
+          <h2>Data Collection (Local Storage)</h2>
+          <p>
+            MediTrack is designed to respect your privacy. All health-related data, including medicine schedules,
+            medicine names, dosages, meal preferences, and intake status that you enter, is <strong>stored locally on your device</strong>.
+            We do not collect, transmit, or store your medical information on our servers.
+          </p>
+
+          <h2>Where your data stays</h2>
+          <p>
+            The current version stores this information strictly on your device. MediTrack does not use user accounts, cloud
+            sync, advertising, analytics, or third-party tracking.
+          </p>
+
+          <h2>Permissions</h2>
+          <p>
+            <strong>Notifications:</strong> Used solely to remind you to take your medication as per your schedule.
+            <br>
+            <strong>Exact Alarms:</strong> Used to ensure reminders are delivered at the precise time scheduled, even when the device is idle.
+            You can manage these from your device settings at any time.
+          </p>
+
+          <h2>Data Deletion</h2>
+          <p>
+            Deleting a medicine schedule removes its data and cancels future reminders. Uninstalling the app from your device
+            permanently removes all locally stored app data.
+          </p>
+
+          <h2>Medical Disclaimer</h2>
+          <p>
+            MediTrack is a reminder and tracking tool. It does not provide medical advice, diagnosis, prescription
+            guidance, or emergency health services.
+          </p>
+
+          <h2>Contact</h2>
+          <p>
+            Name: Ashish Chaturvedi
+            <br>
+            Email: chaturvedi.ashish728@gmail.com
+          </p>
+        </ion-card-content>
+      </ion-card>
+    </ion-content>
+  </ng-template>
+</ion-modal>

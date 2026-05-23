@@ -1,0 +1,248 @@
+.medicine-section {
+  margin: 16px;
+}
+
+.section-heading {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.eyebrow {
+  color: #425a54;
+  font-size: 12px;
+  font-weight: 800;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+}
+
+h2 {
+  color: #102f29;
+  margin: 0;
+}
+
+.medicine-accordion {
+  display: grid;
+  gap: 14px;
+}
+
+ion-accordion {
+  background: #ffffff;
+  border: 1px solid #d3e2dd;
+  border-radius: 22px;
+  box-shadow: 0 12px 26px rgba(37, 74, 65, 0.07);
+  overflow: hidden;
+}
+
+ion-accordion ion-item[slot='header'] {
+  --background: #ffffff;
+  --inner-padding-end: 12px;
+  --padding-bottom: 10px;
+  --padding-top: 10px;
+}
+
+.medicine-avatar {
+  align-items: center;
+  background: #d7f4e7;
+  border-radius: 999px;
+  color: #047857;
+  display: inline-flex;
+  height: 46px;
+  justify-content: center;
+  width: 46px;
+}
+
+.medicine-avatar ion-icon {
+  font-size: 24px;
+}
+
+.medicine-title-line {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.schedule-state {
+  border-radius: 999px;
+  padding: 5px 8px;
+  text-transform: uppercase;
+}
+
+.schedule-state.expired {
+  --background: #fee2e2;
+  --color: #991b1b;
+}
+
+.schedule-state.closed {
+  --background: #e0e7ff;
+  --color: #3730a3;
+}
+
+.header-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.metric-badge {
+  align-items: center;
+  border-radius: 999px;
+  display: inline-flex;
+  gap: 4px;
+  padding: 7px 10px;
+  text-transform: lowercase;
+}
+
+.metric-badge.taken {
+  --background: #bbf7d0;
+  --color: #14532d;
+}
+
+.metric-badge.missed {
+  --background: #fecaca;
+  --color: #7f1d1d;
+}
+
+.accordion-body {
+  background: #fbfefd;
+  padding: 0 16px 18px;
+}
+
+.schedule-notice {
+  align-items: center;
+  border-radius: 18px;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding: 12px;
+}
+
+.schedule-notice.expired {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+}
+
+.schedule-notice.closed {
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+}
+
+.schedule-notice strong,
+.schedule-notice span {
+  display: block;
+}
+
+.schedule-notice strong {
+  color: #102f29;
+  font-size: 14px;
+}
+
+.schedule-notice span {
+  color: #425a54;
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+.notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.notice-button {
+  --border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  min-height: 34px;
+}
+
+.notice-button.end {
+  --box-shadow: 0 6px 14px rgba(185, 28, 28, 0.2);
+}
+
+.notice-button.restart {
+  --border-color: #2563eb;
+  --color: #2563eb;
+}
+
+.notice-button.delete {
+  --border-color: #b91c1c;
+  --color: #b91c1c;
+}
+
+.notice-button ion-icon {
+  font-size: 17px;
+}
+
+ion-progress-bar {
+  border-radius: 999px;
+  height: 8px;
+  margin-bottom: 14px;
+}
+
+.summary-tiles {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 18px;
+}
+
+.summary-tiles div {
+  background: #e8f5f0;
+  border: 1px solid #c4d9d2;
+  border-radius: 20px;
+  display: grid;
+  gap: 4px;
+  min-height: 88px;
+  padding: 12px;
+}
+
+.summary-tiles ion-icon {
+  color: #047857;
+  font-size: 22px;
+}
+
+.summary-tiles strong {
+  color: #102f29;
+  font-size: 18px;
+}
+
+.summary-tiles span {
+  color: #425a54;
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .section-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .header-metrics {
+    display: none;
+  }
+
+  .summary-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .schedule-notice {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .notice-actions {
+    justify-content: stretch;
+  }
+
+  .notice-actions ion-button {
+    flex: 1;
+  }
+}

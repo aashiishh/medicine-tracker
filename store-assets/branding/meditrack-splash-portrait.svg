@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1920" viewBox="0 0 1280 1920" role="img" aria-labelledby="title">
+  <title id="title">MediTrack Android portrait splash screen</title>
+  <defs>
+    <linearGradient id="splashBg" x1="0" y1="0" x2="1280" y2="1920" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D1FAE5"/>
+      <stop offset="0.56" stop-color="#F8FFFC"/>
+      <stop offset="1" stop-color="#DBEAFE"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="1920" fill="url(#splashBg)"/>
+  <circle cx="1080" cy="330" r="210" fill="#FFFFFF" opacity="0.38"/>
+  <circle cx="160" cy="1530" r="250" fill="#FFFFFF" opacity="0.34"/>
+  <g transform="translate(440 654)">
+    <rect width="400" height="400" rx="112" fill="#FFFFFF" opacity="0.96"/>
+    <rect x="170" y="86" width="60" height="228" rx="30" fill="#047857"/>
+    <rect x="86" y="170" width="228" height="60" rx="30" fill="#047857"/>
+    <circle cx="200" cy="200" r="46" fill="#FFFFFF"/>
+    <path d="M130 292c34-44 70-58 108-41 44 20 73 2 106-36" fill="none" stroke="#047857" stroke-width="42" stroke-linecap="round"/>
+  </g>
+  <text x="640" y="1168" text-anchor="middle" fill="#102F29" font-family="Inter, Arial, sans-serif" font-size="92" font-weight="800">MediTrack</text>
+  <text x="640" y="1240" text-anchor="middle" fill="#425A54" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="600">Dose reminders and tracking</text>
+</svg>

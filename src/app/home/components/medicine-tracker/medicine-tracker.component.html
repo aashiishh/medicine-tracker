@@ -1,0 +1,87 @@
+<div class="tracker-panel" *ngIf="schedule">
+  <div class="tracker-title">
+    <div>
+      <p class="eyebrow">Tracker</p>
+      <h3>{{ formatDate(schedule.startDate) }} - {{ formatDate(schedule.endDate) }}</h3>
+      <ion-badge class="tracker-state expired" *ngIf="isExpired()">Schedule Expired</ion-badge>
+      <ion-badge class="tracker-state closed" *ngIf="isClosed()">Closed</ion-badge>
+    </div>
+    <div class="tracker-actions" *ngIf="!isExpired() && !isClosed()">
+      <ion-button class="tracker-action edit" fill="clear" aria-label="Edit medicine" (click)="editRequested.emit()">
+        <ion-icon name="create-outline"></ion-icon>
+      </ion-button>
+      <ion-button class="tracker-action delete" fill="clear" aria-label="Delete medicine" (click)="deleteRequested.emit()">
+        <ion-icon name="trash-outline"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
+
+  <div class="schedule-chart" *ngIf="getDoseSummary() as doseSummary" aria-label="Schedule dose status summary">
+    <div class="pie-chart" [style.background]="getChartBackground()">
+      <span>{{ doseSummary.total }}</span>
+    </div>
+    <div class="chart-copy">
+      <strong>Dose summary</strong>
+      <div class="chart-legend">
+        <span><i class="taken"></i>{{ doseSummary.taken }} taken</span>
+        <span><i class="missed"></i>{{ doseSummary.missed }} missed</span>
+        <span><i class="pending"></i>{{ doseSummary.pending }} pending</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="period-selectors" *ngIf="shouldUsePeriodSelector()">
+    <ion-item class="period-field" lines="none">
+      <ion-select label="Month" labelPlacement="stacked" [(ngModel)]="selectedMonth">
+        <ion-select-option *ngFor="let month of monthOptions" [value]="month.value">{{ month.label }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+    <ion-item class="period-field" lines="none" *ngIf="shouldUseYearSelector()">
+      <ion-select label="Year" labelPlacement="stacked" [(ngModel)]="selectedYear">
+        <ion-select-option *ngFor="let year of yearOptions" [value]="year.toString()">{{ year }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+  </div>
+
+  <div class="calendar-grid">
+    <button
+      type="button"
+      *ngFor="let day of visibleDays"
+      [class]="'calendar-day ' + day.status"
+      [class.active]="selectedDate?.date === day.date"
+      (click)="selectDate(day)"
+    >
+      {{ day.label }}
+    </button>
+  </div>
+
+  <div class="legend">
+    <span><i class="future"></i> Future</span>
+    <span><i class="completed"></i> Completed</span>
+    <span><i class="missed"></i> Missed</span>
+    <span><i class="partial"></i> Partial</span>
+  </div>
+
+  <ion-card class="dose-card" *ngIf="selectedDate">
+    <ion-card-header>
+      <ion-card-title>{{ formatDate(selectedDate.date) }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list lines="none">
+        <ion-item *ngFor="let intake of selectedDate.intakes">
+          <ion-icon slot="start" [name]="statusIcon(intake.status)" [color]="statusColor(intake.status)"></ion-icon>
+          <ion-label>
+            <h3>{{ formatTime(intake.scheduledDateTime) }}</h3>
+            <p>{{ intake.quantity }} {{ intake.unit }} · {{ mealLabel(intake.mealRelation) }}</p>
+          </ion-label>
+          <ion-button class="round-action taken" fill="clear" aria-label="Mark taken" [disabled]="isClosed()" (click)="setIntakeStatus(intake, 'taken')">
+            <ion-icon name="checkmark"></ion-icon>
+          </ion-button>
+          <ion-button class="round-action missed" fill="clear" aria-label="Mark missed" [disabled]="isClosed()" (click)="setIntakeStatus(intake, 'missed')">
+            <ion-icon name="close"></ion-icon>
+          </ion-button>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+</div>

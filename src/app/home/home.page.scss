@@ -1,0 +1,71 @@
+ion-toolbar {
+  --background: #ffffff;
+  --border-color: #d3e2dd;
+  --color: #102f29;
+}
+
+ion-content {
+  --background: #f4f8f6;
+}
+
+.add-medicine-button {
+  --border-color: #047857;
+  --border-radius: 999px;
+  --border-width: 2px;
+  --color: #047857;
+  --padding-end: 14px;
+  --padding-start: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  height: 38px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.add-medicine-button ion-icon {
+  font-size: 20px;
+  margin-right: 4px;
+}
+
+.privacy-button {
+  --background-hover: #d7f4e7;
+  --border-radius: 999px;
+  --color: #047857;
+  height: 38px;
+  margin-right: 6px;
+  width: 38px;
+}
+
+.privacy-button ion-icon {
+  font-size: 22px;
+}
+
+.empty-add-button {
+  --background: #047857;
+  --border-radius: 999px;
+  font-weight: 800;
+}
+
+.empty-state {
+  border: 1px solid #d3e2dd;
+  border-radius: 22px;
+  box-shadow: 0 12px 28px rgba(37, 74, 65, 0.08);
+  margin: 16px;
+}
+
+.empty-state ion-card-content {
+  padding: 28px;
+  text-align: center;
+}
+
+.empty-icon {
+  align-items: center;
+  background: #d7f4e7;
+  border-radius: 999px;
+  color: #047857;
+  display: inline-flex;
+  height: 58px;
+  justify-content: center;
+  margin-bottom: 12px;
+  width: 58px;
+}

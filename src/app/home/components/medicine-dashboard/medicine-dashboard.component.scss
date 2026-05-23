@@ -1,0 +1,147 @@
+.hero-card {
+  align-items: center;
+  background: linear-gradient(135deg, #d6fae8, #dbeafe);
+  border: 1px solid #c4d9d2;
+  border-radius: 28px;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1fr auto auto;
+  margin: 16px;
+  padding: 22px;
+}
+
+h1 {
+  color: #102f29;
+  font-size: 30px;
+  margin: 8px 0;
+}
+
+p {
+  color: #425a54;
+  margin: 0;
+}
+
+.hero-stats {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, 112px);
+}
+
+ion-card {
+  border: 1px solid #d3e2dd;
+  border-radius: 22px;
+  box-shadow: 0 12px 28px rgba(37, 74, 65, 0.08);
+  margin: 0;
+}
+
+ion-card-content {
+  align-items: center;
+  display: grid;
+  gap: 3px;
+  justify-items: center;
+  padding: 16px;
+}
+
+ion-icon {
+  color: #047857;
+  font-size: 24px;
+}
+
+strong {
+  color: #102f29;
+  font-size: 26px;
+}
+
+span {
+  color: #425a54;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.dashboard-chart {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid #c4d9d2;
+  border-radius: 22px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: auto 1fr;
+  min-width: 250px;
+  padding: 14px;
+}
+
+.pie-chart {
+  align-items: center;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 10px rgba(255, 255, 255, 0.72);
+  display: inline-flex;
+  height: 86px;
+  justify-content: center;
+  width: 86px;
+}
+
+.pie-chart span {
+  align-items: center;
+  background: #ffffff;
+  border-radius: 999px;
+  color: #102f29;
+  display: inline-flex;
+  font-size: 18px;
+  height: 44px;
+  justify-content: center;
+  width: 44px;
+}
+
+.chart-copy {
+  display: grid;
+  gap: 8px;
+}
+
+.chart-copy strong {
+  font-size: 15px;
+}
+
+.chart-legend {
+  display: grid;
+  gap: 6px;
+}
+
+.chart-legend span {
+  align-items: center;
+  display: inline-flex;
+  gap: 7px;
+  text-transform: none;
+}
+
+.chart-legend i {
+  border-radius: 999px;
+  display: inline-block;
+  height: 10px;
+  width: 10px;
+}
+
+.chart-legend .taken {
+  background: #047857;
+}
+
+.chart-legend .missed {
+  background: #b91c1c;
+}
+
+.chart-legend .pending {
+  background: #2563eb;
+}
+
+@media (max-width: 760px) {
+  .hero-card,
+  .hero-stats,
+  .dashboard-chart {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-chart {
+    justify-items: center;
+    min-width: 0;
+  }
+}

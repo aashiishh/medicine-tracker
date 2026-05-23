@@ -1,0 +1,108 @@
+<section class="medicine-section" *ngIf="medicines.length">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Schedules</p>
+      <h2>Medicine schedules</h2>
+    </div>
+    <ion-chip color="primary">
+      <ion-icon name="pulse-outline"></ion-icon>
+      <ion-label>{{ medicines.length }} tracking</ion-label>
+    </ion-chip>
+  </div>
+
+  <ion-accordion-group class="medicine-accordion">
+    <ion-accordion *ngFor="let medicine of medicines" [value]="medicine.schedule.id">
+      <ion-item slot="header" lines="none" (click)="medicineSelected.emit(medicine)">
+        <div class="medicine-avatar" slot="start">
+          <ion-icon name="fitness-outline"></ion-icon>
+        </div>
+        <ion-label>
+          <div class="medicine-title-line">
+            <h2>{{ medicine.schedule.name }}</h2>
+            <ion-badge class="schedule-state expired" *ngIf="isExpired(medicine)">Schedule Expired</ion-badge>
+            <ion-badge class="schedule-state closed" *ngIf="isClosed(medicine)">Closed</ion-badge>
+          </div>
+          <p>{{ medicine.schedule.quantity }} {{ medicine.schedule.unit }} · {{ medicine.schedule.dosageTimes.length }}x daily · Until {{ formatDate(medicine.schedule.endDate) }}</p>
+        </ion-label>
+        <div class="header-metrics" slot="end">
+          <ion-badge class="metric-badge taken">
+            <ion-icon name="checkmark-circle-outline"></ion-icon>
+            {{ medicine.completedCount }} taken
+          </ion-badge>
+          <ion-badge class="metric-badge missed">
+            <ion-icon name="close-circle-outline"></ion-icon>
+            {{ medicine.missedCount }} missed
+          </ion-badge>
+        </div>
+      </ion-item>
+
+      <div class="accordion-body" slot="content">
+        <div class="schedule-notice expired" *ngIf="isExpired(medicine)">
+          <div>
+            <strong>Schedule Expired</strong>
+            <span>The schedule is complete. End it to stop tracking it as active.</span>
+          </div>
+          <ion-button class="notice-button end" size="small" color="danger" (click)="closeRequested.emit(medicine)">
+            <ion-icon slot="start" name="close-circle-outline"></ion-icon>
+            End Schedule
+          </ion-button>
+        </div>
+
+        <div class="schedule-notice closed" *ngIf="isClosed(medicine)">
+          <div>
+            <strong>Schedule Closed</strong>
+            <span>You can delete this schedule or restart it with a new date range.</span>
+          </div>
+          <div class="notice-actions">
+            <ion-button class="notice-button restart" size="small" fill="outline" color="primary" (click)="restartRequested.emit(medicine)">
+              <ion-icon slot="start" name="refresh-outline"></ion-icon>
+              Restart
+            </ion-button>
+            <ion-button class="notice-button delete" size="small" fill="outline" color="danger" (click)="deleteRequested.emit(medicine)">
+              <ion-icon slot="start" name="trash-outline"></ion-icon>
+              Delete
+            </ion-button>
+          </div>
+        </div>
+
+        <ion-progress-bar color="success" [value]="completionRatio(medicine)"></ion-progress-bar>
+
+        <div class="summary-tiles">
+          <div>
+            <ion-icon name="checkmark-circle-outline"></ion-icon>
+            <strong>{{ medicine.completedCount }}</strong>
+            <span>Taken doses</span>
+          </div>
+          <div>
+            <ion-icon name="close-circle-outline"></ion-icon>
+            <strong>{{ medicine.missedCount }}</strong>
+            <span>Missed doses</span>
+          </div>
+          <div>
+            <ion-icon name="time-outline"></ion-icon>
+            <strong>{{ medicine.pendingCount }}</strong>
+            <span>Pending doses</span>
+          </div>
+          <div>
+            <ion-icon name="alarm-outline"></ion-icon>
+            <strong>{{ formatTime(medicine.nextIntake?.scheduledDateTime) }}</strong>
+            <span>Next dose</span>
+          </div>
+        </div>
+
+        <app-medicine-tracker
+          *ngIf="selectedMedicine?.schedule?.id === medicine.schedule.id"
+          [schedule]="medicine.schedule"
+          [calendarDays]="calendarDays"
+          [selectedDate]="selectedDate"
+          (dateSelected)="dateSelected.emit($event)"
+          (intakeStatusChanged)="intakeStatusChanged.emit($event)"
+          (deleteRequested)="deleteRequested.emit(medicine)"
+          (closeRequested)="closeRequested.emit(medicine)"
+          (restartRequested)="restartRequested.emit(medicine)"
+          (editRequested)="editRequested.emit(medicine)"
+        ></app-medicine-tracker>
+      </div>
+    </ion-accordion>
+  </ion-accordion-group>
+</section>

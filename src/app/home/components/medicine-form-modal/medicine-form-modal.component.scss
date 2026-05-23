@@ -1,0 +1,201 @@
+ion-modal {
+  --background: #f8fbfa;
+  --border-radius: 26px;
+  --box-shadow: 0 26px 80px rgba(13, 35, 30, 0.28);
+  --height: 92%;
+  --max-width: 720px;
+  --width: min(92vw, 720px);
+}
+
+ion-modal ion-toolbar {
+  --background: #ffffff;
+  --border-color: #d3e2dd;
+  --color: #102f29;
+  padding-inline: 14px;
+}
+
+ion-modal ion-title {
+  font-size: 28px;
+  font-weight: 850;
+}
+
+.medicine-form {
+  padding: 20px 22px 28px;
+}
+
+.medicine-form ion-list {
+  background: transparent;
+}
+
+.form-intro {
+  align-items: center;
+  background: linear-gradient(135deg, #d6fae8, #d8e9ff);
+  border: 1px solid #bfd8d0;
+  border-radius: 24px;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: auto 1fr;
+  margin-bottom: 18px;
+  padding: 16px;
+}
+
+.form-intro div,
+.medicine-form .form-field > ion-icon {
+  align-items: center;
+  background: #d7f4e7;
+  color: #047857;
+  display: inline-flex;
+  justify-content: center;
+}
+
+.form-intro div {
+  border-radius: 18px;
+  height: 48px;
+  width: 48px;
+}
+
+.form-intro h2 {
+  color: #102f29;
+  font-size: 18px;
+  margin: 0 0 4px;
+}
+
+.form-intro p {
+  color: #425a54;
+  font-size: 13px;
+  margin: 0;
+}
+
+.form-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.medicine-form .form-field {
+  --background: #ffffff;
+  --border-color: transparent;
+  --border-radius: 20px;
+  --highlight-color-focused: #047857;
+  --inner-padding-bottom: 8px;
+  --inner-padding-end: 14px;
+  --inner-padding-top: 8px;
+  --min-height: 78px;
+  --padding-start: 14px;
+  border: 1.5px solid #c4d9d2;
+  border-radius: 20px;
+  box-shadow: 0 8px 18px rgba(28, 65, 56, 0.06);
+  margin-bottom: 14px;
+}
+
+.medicine-form .form-field:focus-within {
+  border-color: #047857;
+  box-shadow: 0 0 0 4px rgba(4, 120, 87, 0.14), 0 10px 22px rgba(28, 65, 56, 0.09);
+}
+
+.medicine-form .form-field > ion-icon {
+  align-self: center;
+  border-radius: 14px;
+  font-size: 21px;
+  margin-inline-end: 10px;
+  padding: 9px;
+}
+
+.medicine-form ion-input,
+.medicine-form ion-select,
+.medicine-form ion-textarea {
+  --color: #102f29;
+  --highlight-color-focused: #047857;
+  --placeholder-color: #667a75;
+  --placeholder-opacity: 1;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.time-row {
+  align-items: stretch;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr) 54px;
+}
+
+.time-row .form-field {
+  margin-bottom: 14px;
+}
+
+.pill-button,
+.icon-pill,
+.save-button,
+.dose-delete-button {
+  --border-radius: 999px;
+}
+
+.icon-pill {
+  height: 38px;
+  width: 38px;
+}
+
+.dose-delete-button {
+  align-self: center;
+  height: 54px;
+  margin: 0 0 14px;
+  min-height: 54px;
+  width: 54px;
+}
+
+.dose-delete-button ion-icon {
+  font-size: 22px;
+}
+
+.save-button {
+  --box-shadow: 0 12px 24px rgba(4, 78, 191, 0.28);
+  font-weight: 800;
+  letter-spacing: 0;
+  margin-top: 18px;
+  min-height: 54px;
+}
+
+.notes-field {
+  align-items: flex-start;
+}
+
+@media (max-width: 760px) {
+  ion-modal {
+    --border-radius: 0;
+    --height: 100%;
+    --width: 100%;
+  }
+
+  ion-modal ion-toolbar {
+    --min-height: 74px;
+    padding-inline: 12px;
+  }
+
+  .medicine-form {
+    padding: 14px 18px 24px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .medicine-form .form-field {
+    --min-height: 66px;
+    border-radius: 18px;
+    margin-bottom: 12px;
+  }
+
+  .medicine-form ion-input,
+  .medicine-form ion-select,
+  .medicine-form ion-textarea {
+    font-size: 16px;
+  }
+
+  .save-button {
+    bottom: 0;
+    margin-top: 12px;
+    min-height: 50px;
+    position: sticky;
+    z-index: 2;
+  }
+}
